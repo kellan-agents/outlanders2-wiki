@@ -1,0 +1,1 @@
+**What you’ll build, corrected.** The section now lists only what the main objectives require. It no longer picks a house type or adds buildings for villager needs. Where a map offers more than one building for the same job, such as two ways to get Logs, it names them as options and leaves them out of the totals. Cookie Loops' 200 Cookies need 17 Stone and 39 Clay. [#144]
