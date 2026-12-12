@@ -1,0 +1,1 @@
+**What you’ll build.** Level pages now work out what the main objectives take: the buildings to put up and what each costs, how much Stone, Clay, Plank, Log and the rest you need against what you start with, how many production runs that is, and an order to build in. Cookie Loops, for example, needs 41 Stone and 39 Clay. Totals assume nothing is recycled. [#143]

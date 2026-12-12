@@ -413,10 +413,14 @@ function plannerRecipes(b){const out=[],push=(ins,outs,trade)=>{const i=plannerA
  if(!out.length){const ids=new Set([b,...(b.variants||[])].map(v=>v.gameobject_id));for(const r of D.resources)for(const m of r.made_from||[])if(ids.has(m.building_id)&&m.batch)push(m.batch.inputs,m.batch.outputs,false)}
  return out}
 function plannerInput(level){const s=level.scenario;if(!s)return null;const cfg=s.level_config?.[0]||{},ids=levelOnMapIds(s),heatRoots=new Set((DM?.heat_sources?.records||[]).filter(r=>r.heated_sleep_spots).map(r=>r.root));
- const bs=uniq(D.buildings.filter(b=>ids.has(b.gameobject_id)&&!isSuppressed('buildings',b.gameobject_id)&&!/road/i.test(b.name))),names={buildings:{},resources:{}};
+ const bs=uniq(D.buildings.filter(b=>ids.has(b.gameobject_id)&&!isSuppressed('buildings',b.gameobject_id))),names={buildings:{},resources:{},plants:{}};
  const needs=PLAN_NEEDS.filter(([key])=>cfg['IsConcern'+key+'Available']===true),meets={},needItems={};
  for(const [key,label] of needs){const p=mapNeedParts(s,key,label);if(!p)continue;needItems[label]=p.items.map(r=>r.name);for(const b of p.places)(meets[b.name]=meets[b.name]||[]).push(label)}
- const buildings=[];for(const b of bs){if(buildings.some(x=>x.name===b.name))continue;names.buildings[b.name]=b.gameobject_id;buildings.push({name:b.name,cost:plannerAmounts(b.construction?.material_inputs),beds:b.is_plant?0:(b.sleep_spots||0),heatHouse:heatRoots.has(b.internal_name),meets:meets[b.name]||[],recipes:plannerRecipes(b)})}
+ const buildings=[];for(const b of bs){if(buildings.some(x=>x.name===b.name))continue;names.buildings[b.name]=b.gameobject_id;if(b.is_plant)names.plants[b.name]=true;buildings.push({name:b.name,cost:plannerAmounts(b.construction?.material_inputs),beds:b.is_plant?0:(b.sleep_spots||0),heatHouse:heatRoots.has(b.internal_name),meets:meets[b.name]||[],recipes:plannerRecipes(b)})}
+ const gathered=[],byName=Object.fromEntries(buildings.map(b=>[b.name,b]));
+ for(const r of D.resources){if(!r.publicly_named||isSuppressed('resources',r.id))continue;const g=gatherSource(r,level);if(g?.kind==='drop'){gathered.push(r.name);continue}
+  const on=g&&g.onMap?(g.plants||g.buildings||[]):[],fromTrees=D.buildings.some(p=>p.is_plant&&plantKind(p)==='orchard'&&p.formula_ids.some(i=>F[i]?.outputs.some(o=>R[o.resource_id]?.name===r.name))),extra=[...harvesters(r),...(fromTrees?planterBuildings('orchard'):[])].filter(b=>[b,...(b.variants||[])].some(v=>ids.has(v.gameobject_id)));
+  for(const b of uniq([...on,...extra])){const e=byName[b.name];if(e&&!e.recipes.some(x=>x.outputs[r.name]))e.recipes.push({inputs:{},outputs:{[r.name]:1},trade:false})}}
  const start={},startBuildings={};let villagers=0;
  for(const x of s.initial_prefab_instances||[]){const n=x.name||'',k=x.localization_key||'',c=x.instance_count;if(/Villager/.test(n)){villagers+=c;continue}
   const b=B[x.gameobject_id]||(k.startsWith('Building.')?Bkey[k]:null);if(b&&!b.is_plant){if(!x.build_site)startBuildings[b.name]=(startBuildings[b.name]||0)+c;continue}
@@ -426,21 +430,21 @@ function plannerInput(level){const s=level.scenario;if(!s)return null;const cfg=
   if(!['Have','Create','Consume','HaveInBuilding'].includes(o.condition_name))continue;const r=objectiveResource(o);if(r){goods[r.name]=(goods[r.name]||0)+o.NeededAmount;continue}
   const b=o.condition_name==='Have'&&o.target?.localization_key?.startsWith('Building.')?Bkey[o.target.localization_key]:null;if(b)goalBuildings[b.name]=Math.max(goalBuildings[b.name]||0,o.NeededAmount)}
  for(const r of D.resources)if(r.publicly_named&&!(r.name in names.resources))names.resources[r.name]=r.id;
- return {input:{buildings,start,startBuildings,villagers,goals:{goods,population,buildings:goalBuildings},needs:needs.map(([,l])=>l),needItems},names}}
+ return {input:{buildings,start,startBuildings,villagers,gathered,goals:{goods,population,buildings:goalBuildings},needs:needs.map(([,l])=>l),needItems},names}}
 function plannerSection(level){const pi=plannerInput(level);if(!pi)return '';const g=pi.input.goals;if(!Object.keys(g.goods).length&&!g.population&&!Object.keys(g.buildings).length)return '';
  const p=planLevel(pi.input),bl=n=>pi.names.buildings[n]?`<a href="${url('buildings',pi.names.buildings[n])}">${esc(n)}</a>`:esc(n),rl=n=>pi.names.resources[n]?`<a class="resource-link" href="${url('resources',pi.names.resources[n])}">${esc(n)}</a>`:esc(n);
  const amounts=o=>Object.entries(o).map(([r,n])=>`${fmt(n)} ${rl(r)}`).join(', ');
- const why=w=>esc(w).replace(/^makes (.+)$/,(m,r)=>`makes ${rl(r)}`);
+ const why=(w,n)=>esc(w).replace(/^makes (.+)$/,(m,r)=>`${pi.names.plants[n]?'grows':'makes'} ${rl(r)}`);
  const ch=[];if(p.choices.house){const hb=p.buildings.find(b=>b.name===p.choices.house);if(hb)ch.push(`${fmt(hb.count)} ${esc(p.choices.house)}${hb.count===1?'':'s'} for housing${p.choices.needs.Heat===p.choices.house?' and Heat':''}`)}
  const byChoice={};for(const [need,what] of Object.entries(p.choices.needs))if(what!==p.choices.house)(byChoice[what]=byChoice[what]||[]).push(need);
  for(const [what,ns] of Object.entries(byChoice))ch.push(`${esc(what)}${pi.names.resources[what]&&!/s$/.test(what)?'s':''} for ${joinNames(ns,'and')}`);
- const rows=p.buildings.map(b=>`<tr><td>${bl(b.name)}${b.count>1?` ×${fmt(b.count)}`:''}</td><td>${why(b.why)}</td><td>${amounts(Object.fromEntries(Object.entries(b.cost).map(([r,n])=>[r,n*b.count])))||'—'}</td></tr>`).join('');
- const made=m=>m.madeAt?`${bl(m.madeAt)}${m.runs?`, ${plural(m.runs,m.trade?'trade':'run')}${Object.keys(m.runInputs).length?` (${amounts(m.runInputs)})`:''}`:''}`:(m.make?'not buildable on this map':'—');
+ const rows=p.buildings.map(b=>`<tr><td>${bl(b.name)}${b.count>1?` ×${fmt(b.count)}`:''}</td><td>${why(b.why,b.name)}</td><td>${amounts(Object.fromEntries(Object.entries(b.cost).map(([r,n])=>[r,n*b.count])))||'—'}</td></tr>`).join('');
+ const made=m=>m.gathered?'picked up near trees':m.madeAt?`${bl(m.madeAt)}${m.runs?`, ${plural(m.runs,m.trade?'trade':'run')}${Object.keys(m.runInputs).length?` (${amounts(m.runInputs)})`:''}`:''}`:(m.make?'not in the starting build list':'—');
  const mats=p.materials.map(m=>`<tr><td>${rl(m.name)}</td><td>${fmt(m.needed)}</td><td>${fmt(m.start)}</td><td>${m.make?fmt(m.make):'—'}</td><td>${made(m)}</td></tr>`).join('');
  return `<section class="rule-section" id="plan"><h2>What you’ll build</h2><p>A plan for the main objectives with this map’s buildings${ch.length?`: ${ch.join('; ')}`:''}. Totals assume nothing is recycled; food and fuel used along the way are extra.</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">Building</th><th scope="col">For</th><th scope="col">Cost</th></tr></thead><tbody>${rows}</tbody></table></div>
-<div class="table-wrap"><table><thead><tr><th scope="col">Material</th><th scope="col">Needed</th><th scope="col">You start with</th><th scope="col">To make</th><th scope="col">Made at</th></tr></thead><tbody>${mats}</tbody></table></div>
-<p>Build order: ${p.order.map(bl).join(', ')}.</p>${p.unresolved.length?`<p>Not buildable on this map: ${joinNames(p.unresolved.map(n=>pi.names.buildings[n]?bl(n):rl(n)),'and')}.</p>`:''}</section>`}
+${rows?`<div class="table-wrap"><table><thead><tr><th scope="col">Building</th><th scope="col">For</th><th scope="col">Cost</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p>Everything these objectives need is standing when the map starts.</p>'}
+${mats?`<div class="table-wrap"><table><thead><tr><th scope="col">Material</th><th scope="col">Needed</th><th scope="col">You start with</th><th scope="col">To make</th><th scope="col">Made at</th></tr></thead><tbody>${mats}</tbody></table></div>`:''}
+${p.order.length?`<p>Build order: ${p.order.map(bl).join(', ')}.</p>`:''}${p.unresolved.length?`<p>Can’t be built from this map’s starting build list: ${joinNames(p.unresolved.map(n=>pi.names.buildings[n]?bl(n):rl(n)),'and')}.</p>`:''}</section>`}
 const GEAR_NEED={2:'Community',3:'Entertainment',4:'Heat',6:'Wellness',7:'Refreshment'};
 function mapBuildIds(s){return levelOnMapIds(s)}
 function mapNeedParts(s,key,label){if(key==='Housing')return null;const ids=mapBuildIds(s),bs=D.buildings.filter(b=>ids.has(b.gameobject_id)&&!isSuppressed('buildings',b.gameobject_id)),makes=r=>bs.some(b=>b.formula_ids.some(i=>F[i]?.outputs.some(o=>o.resource_id===r.id)));
