@@ -31,7 +31,7 @@ assert.equal(qb('Winter Cabin')?.count,6,'6 Winter Cabins: 21 beds, Heat house p
 assert.ok(qb('Communal Plaza')&&qb('Zen Garden')&&!qb('Open Kitchen')&&!qb('Fitness Park'),'cheapest Community and Wellness buildings');
 assert.equal(q.choices.needs.Fun,'Cookie');assert.equal(q.choices.needs.Food,'Cookie');assert.equal(q.choices.needs.Heat,'Winter Cabin');
 for(const [n,v] of Object.entries({Stone:41,Clay:39,Brick:20,Plank:61,Log:140,Stick:61}))assert.equal(qm(n).needed,v,`golden ${n}`);
-assert.equal(qm('Log').start,8);assert.equal(qm('Plank').start,0);
+assert.equal(qm('Log').start,8);assert.equal(qm('Plank').start,0);assert.equal(qm('Stick').start,87,'start shows the whole stockpile');assert.equal(qm('Stick').make,0);
 const at=n=>q.order.indexOf(n);for(const [a,b] of [["Lumberjacks' Base",'Sawmill'],['Clay Pit','Brickyard'],['Brickyard','Stone Mine'],['Sawmill','Stone Mine'],['Stone Mine','Windmill']])assert.ok(at(a)>=0&&at(a)<at(b),`${a} before ${b}: ${q.order.join(', ')}`);
 assert.equal(new Set(q.order).size,q.buildings.length,'every building once in the order');
 const housed=planLevel({...full,startBuildings:{'Two-Story House':3}});assert.ok(!housed.buildings.some(b=>/House|Cabin/.test(b.name)),'starting houses already have 24 beds (Review Focus 4)');

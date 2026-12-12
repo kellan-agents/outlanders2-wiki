@@ -39,6 +39,6 @@ function planLevel(input){const start=input.start||{},goods=input.goals?.goods||
   choices.needs[need]=opts[0].b.name;addBuilding(opts[0].b,1,need)}
  settle();
  const materials=Object.entries(demand).filter(([,n])=>n>0).map(([r,n])=>{const c=chosen[r],src=c?plannerIsSource(c.recipe):false,k=c&&!src?runs[r]||0:null,runInputs={};
-   if(k)for(const [i,m] of Object.entries(c.recipe.inputs))runInputs[i]=m*k;const needed=Math.ceil(n),have=Math.min(start[r]||0,needed);
-   return {name:r,needed,start:have,make:needed-have,runs:k,madeAt:c?c.building.name:null,runInputs}}).sort((a,b)=>b.needed-a.needed);
+   if(k)for(const [i,m] of Object.entries(c.recipe.inputs))runInputs[i]=m*k;const needed=Math.ceil(n),have=start[r]||0;
+   return {name:r,needed,start:have,make:Math.max(0,needed-have),runs:k,trade:!!c?.recipe.trade,madeAt:c?c.building.name:null,runInputs}}).sort((a,b)=>b.needed-a.needed);
  return {buildings:plan,materials,order:plannerOrder(plan,chosen,materials,start),choices,unresolved:[...unresolved]}}
