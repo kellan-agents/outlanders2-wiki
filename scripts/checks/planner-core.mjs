@@ -22,3 +22,19 @@ const noMine=planLevel({...base,buildings:chain.filter(b=>b.name!=='Stone Mine')
 assert.ok(noMine.unresolved.includes('Stone'),'Stone unresolved without a Stone Mine (Review Focus 1)');assert.ok(noMine.buildings.some(b=>b.name==='Cookie Shop'),'rest of plan still there');
 assert.ok(noMine.materials.every(x=>Number.isFinite(x.needed)),'no NaN without a producer');
 console.log('PASS: planner core: Cookie chain, material buildings, totals, sources and missing producers.');
+// Task 2: housing, needs and build order.
+const homes=[B('Winter Cabin',{Stone:3,Plank:3},[],{beds:4,heatHouse:true}),B('Basic House',{Log:6},[],{beds:4}),B('Two-Story House',{Stone:8,Brick:8},[],{beds:8}),
+ B('Communal Plaza',{Plank:7},[],{meets:['Community']}),B('Open Kitchen',{Stick:6,Clay:8},[],{meets:['Community']}),B('Zen Garden',{Stone:6},[],{meets:['Wellness']}),B('Fitness Park',{Stone:6,Plank:10},[],{meets:['Wellness']})];
+const full={...base,buildings:[...chain,...homes],goals:{goods:{Cookie:200},population:20,buildings:{}},needs:['Food','Community','Fun','Heat','Wellness'],needItems:{Food:['Cookie'],Fun:['Cookie']}};
+const q=planLevel(full),qm=n=>q.materials.find(x=>x.name===n),qb=n=>q.buildings.find(x=>x.name===n);
+assert.equal(qb('Winter Cabin')?.count,6,'6 Winter Cabins: 21 beds, Heat house preferred');assert.equal(q.choices.house,'Winter Cabin');
+assert.ok(qb('Communal Plaza')&&qb('Zen Garden')&&!qb('Open Kitchen')&&!qb('Fitness Park'),'cheapest Community and Wellness buildings');
+assert.equal(q.choices.needs.Fun,'Cookie');assert.equal(q.choices.needs.Food,'Cookie');assert.equal(q.choices.needs.Heat,'Winter Cabin');
+for(const [n,v] of Object.entries({Stone:41,Clay:39,Brick:20,Plank:61,Log:140,Stick:61}))assert.equal(qm(n).needed,v,`golden ${n}`);
+assert.equal(qm('Log').start,8);assert.equal(qm('Plank').start,0);
+const at=n=>q.order.indexOf(n);for(const [a,b] of [["Lumberjacks' Base",'Sawmill'],['Clay Pit','Brickyard'],['Brickyard','Stone Mine'],['Sawmill','Stone Mine'],['Stone Mine','Windmill']])assert.ok(at(a)>=0&&at(a)<at(b),`${a} before ${b}: ${q.order.join(', ')}`);
+assert.equal(new Set(q.order).size,q.buildings.length,'every building once in the order');
+const housed=planLevel({...full,startBuildings:{'Two-Story House':3}});assert.ok(!housed.buildings.some(b=>/House|Cabin/.test(b.name)),'starting houses already have 24 beds (Review Focus 4)');
+const mild=planLevel({...full,needs:['Food','Community','Fun','Wellness']});assert.equal(mild.choices.house,'Basic House','lowest raw cost per bed without Heat');
+const goalB=planLevel({...base,goals:{goods:{},population:null,buildings:{'Chicken Coop':3}}});assert.equal(goalB.buildings.find(b=>b.name==='Chicken Coop')?.count,3,'Have 3 Chicken Coops');
+console.log('PASS: planner housing, needs, build order and the Cookie Loops golden totals.');
