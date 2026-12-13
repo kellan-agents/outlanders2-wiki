@@ -1,0 +1,1 @@
+Level map captions are one line, objective lists drop their "Required amounts as set in each of N levels" line, and other versions of a building are labelled "Halloween version", "Older version" or "Other version" instead of internal names (161).
