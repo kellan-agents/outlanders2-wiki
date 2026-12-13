@@ -522,7 +522,7 @@ function spoilerComingUp(){const es=fullWorld.spoiler_policy.entries.filter(e=>e
 // Companion-layer helpers: infoboxes, backlinks, grouped availability, story context, navboxes and contribution links.
 const GITHUB='https://github.com/kellan/outlanders2-wiki';
 const CATEGORY_LABELS={production:'Production building',homes:'Housing',fields:'Field or plant',other:'Structure or decoration',special:'Level-specific building'};
-function contentFile(type,id){const folder={buildings:'buildings',chains:'buildings',resources:'resources',levels:'scenarios',heroes:'leaders',biomes:'biomes'}[type];return folder?`content/${folder}/${id}.json`:null}
+function contentFile(type,id){let folder={buildings:'buildings',chains:'buildings',resources:'resources',levels:'scenarios',heroes:'leaders',biomes:'biomes'}[type];if(type==='levels'&&liveChallenge(W.levels.find(l=>l.id===id)))folder='challenges';return folder?`content/${folder}/${id}.json`:null}
 function storyOf(levelId){return W.stories.find(s=>s.level_ids?.includes(levelId))}
 function campaignOf(levelId){return W.campaigns.find(c=>c.level_ids.includes(levelId))}
 function levelLink(l,extra=''){return `<a href="${url('levels',l.id)}">${esc(l.name)}</a>${extra}`}
