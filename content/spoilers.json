@@ -1,20 +1,7 @@
 {
   "description": "Editorial spoiler placement is separate from factual release status. Related content can be withheld without asserting that it is unreleased.",
+  "last_updated": "2026-12-13",
   "entries": [
-    {
-      "type": "tournament",
-      "id": "Holiday",
-      "status": "related-release-unconfirmed",
-      "as_of": "2026-11-20",
-      "reason": "Named in version 31; version 32 adds its full reward table, a Christmas town style and three villagers, all switched on for version 32. The server picks the running season, and this one hasn’t been announced or seen in game.",
-      "highlights": [
-        "Holiday-dressed Playground, Winter Cabin, Bonfire, Tailor, Winter Pub and Fondue Bar as rewards.",
-        "A Christmas town style: on Evergreen maps the trees turn snowy, with leaves drifting down from Ash and Pine.",
-        "Holiday villagers with their own hair and winter outfits, and holiday lighting for day and night in every biome.",
-        "Its name and leaderboard were translated into every language in version 32; in version 31 they were English only.",
-        "Next after Greek in the game’s season order."
-      ]
-    },
     {
       "type": "tournament",
       "id": "Egyptian",

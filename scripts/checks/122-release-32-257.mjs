@@ -11,5 +11,8 @@ const wet=strip(h.render('biomes/wetlands/'));assert.match(wet,/Shared by every 
 const spk=strip(h.render('biomes/spookylands/'));for(const n of ['Trading Outpost','Fishing Dock','Winery','Book Workshop'])assert.ok(spk.slice(spk.indexOf('Workplaces'),spk.indexOf('Gathering places')).includes(n),'spookylands gains '+n);
 const walk=strip(h.render('roads-and-walking/'));assert.match(walk,/Brick Road and Stone Road are the same speed: both ×2\.15/);assert.match(walk,/Shallow marshes \( ?Wetlands ?\) ?: villagers sink in and walk ×0\.7/);// PR 123 made the marsh section a bullet
 for(const p of ['buildings/advanced-warehouse/','resources/mushroom/','heroes/oona/','biomes/wetlands/'])assert.match(strip(h.render(p)),/History Update 32 2026-11-19/,p);
-assert.ok(!strip(h.render('tournament/')).includes('Holiday'),'Holiday season stays in Spoilers');assert.match(strip(h.render('spoilers/tournament/')),/Holiday Not seen in game yet/);
-console.log('PASS: version 32 data: Willow-only mushrooms, burrows, Stroganoff rework, Wetlands and shared base lists, shallow marshes, Update 32 history, Holiday still a spoiler.');
+const tournament=strip(h.render('tournament/'));
+assert.match(tournament,/Holiday Current season · reported 2026-12-13/);
+assert.match(tournament,/Holiday Villagers Style/);
+assert.doesNotMatch(strip(h.render('spoilers/tournament/')),/Holiday Not seen in game yet/);
+console.log('PASS: version 32 data: Willow-only mushrooms, burrows, Stroganoff rework, Wetlands and shared base lists, shallow marshes, Update 32 history, Holiday season public.');
