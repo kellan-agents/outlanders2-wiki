@@ -1,0 +1,9 @@
+# 152: hint provenance and checking
+
+The maintainer asked how hints are incorporated and whether provenance is kept, then asked for two changes: record the source issue and date per hint, and check numbers before recording, keeping disagreements as disputed.
+
+- **Schema**: `content/strategies/<level id>.json` is now `id` plus `hints`. Each hint: `text`, optional `evidence`, `issue` (the hints-form issue) or `source` (maintainer-written), `date` added, optional `game_version`, optional `disputed`. The per-level `contributor`, `date` and `game_version` from 147 are gone: with more than one submission per level they would have been overwritten. The validator requires text, a date and an issue or source on every hint, and rejects unknown fields.
+- **Page**: each hint ends with "From issue N, date" linking the submission, or "Added date" for maintainer hints. Names aren't copied: the issue shows who wrote it, and players stay unnamed on the wiki. A `disputed` note shows with a Disputed tag.
+- **Checking**: CONTRIBUTING now has the steps: check every number against the level page (objectives, starting stock, What you'll build totals); record disagreements with `disputed`, never drop or quietly fix them; open a PR that closes the issue.
+- **Existing hints re-checked**: The End of the World, "six Logs ... finish the log objective": the objective is Have 6 Logs; "Recycle the Canoe ... the optional objective": matches. Cookie Loops (issue 150), "17 Stone": matches the level's Stone total (17, none at the start). The mountaintop location is backed by the research repo's map export (research PR 20, not merged: one Stone Mine area, on the mountaintop), not yet by a Build Mode check, so no evidence line is added. None disputed.
+- Not done: adding hint issues to the scheduled 4-hourly check (the maintainer asked for 1 and 2 only).

@@ -2,9 +2,9 @@
   "id": "Single_W_Sweetroll-2025-12-12",
   "hints": [
     {
-      "text": "Build the Stone Mine at the very top of the mountain. Once it has made the 17 Stone you need, recycle it."
+      "text": "Build the Stone Mine at the very top of the mountain. Once it has made the 17 Stone you need, recycle it.",
+      "issue": 150,
+      "date": "2026-12-13"
     }
-  ],
-  "contributor": "wiki maintainers",
-  "date": "2026-12-13"
+  ]
 }

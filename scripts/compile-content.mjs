@@ -44,8 +44,12 @@ export function assembleContent(base=project){
  });
  result.world.strategies=fs.existsSync(path.join(base,'content/strategies'))?fs.readdirSync(path.join(base,'content/strategies')).filter(f=>f.endsWith('.json')).sort().map(file=>{
   const s=read('content/strategies/'+file);assert.equal(file,s.id+'.json','Strategy filename must match its level id: '+file);assert.ok(result.world.levels.some(l=>l.id===s.id),'Unknown strategy level '+file);
-  for(const v of [s.date,s.contributor])assert.ok(typeof v==='string'&&v.trim(),'Missing hints field in '+file);assert.ok(s.game_version===undefined||typeof s.game_version==='string'&&s.game_version.trim(),'game_version must be text in '+file);
-  assert.ok(Array.isArray(s.hints)&&s.hints.length,'hints must be a non-empty list in '+file);for(const h of s.hints){assert.ok(typeof h.text==='string'&&h.text.trim(),'Each hint needs text in '+file);assert.ok(h.evidence===undefined||typeof h.evidence==='string'&&h.evidence.trim(),'Hint evidence must be text in '+file);assert.deepEqual(Object.keys(h).filter(k=>!['text','evidence'].includes(k)),[],'Unknown hint field in '+file)}
+  assert.deepEqual(Object.keys(s).filter(k=>!['id','hints'].includes(k)),[],'Unknown hints-record field in '+file+' (date, source and issue go on each hint)');
+  assert.ok(Array.isArray(s.hints)&&s.hints.length,'hints must be a non-empty list in '+file);const txt=v=>typeof v==='string'&&v.trim();
+  for(const h of s.hints){assert.ok(txt(h.text),'Each hint needs text in '+file);for(const k of ['evidence','source','game_version','disputed'])assert.ok(h[k]===undefined||txt(h[k]),'Hint '+k+' must be text in '+file);
+   assert.ok(h.issue===undefined||Number.isInteger(h.issue)&&h.issue>0,'Hint issue must be an issue number in '+file);assert.ok(h.issue!==undefined||h.source!==undefined,'Each hint needs an issue number or a source in '+file);
+   assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(h.date||''),'Each hint needs a date (YYYY-MM-DD) in '+file);
+   assert.deepEqual(Object.keys(h).filter(k=>!['text','evidence','issue','source','date','game_version','disputed'].includes(k)),[],'Unknown hint field in '+file)}
   return s;
  }):[];
  result.world.links=fs.existsSync(path.join(base,'content/links.json'))?(()=>{const L=read('content/links.json');assert.ok(Array.isArray(L.entries),'links.json needs an entries list');const ids=new Set(),types=['guide','walkthrough','video','community','official','tool'];

@@ -3,17 +3,23 @@
   "hints": [
     {
       "text": "Build the Foragers' Hut and the Lumberjacks' Base straight away, next to the trees. The six Logs the lumberjacks stock finish the log objective.",
-      "evidence": "The level's objectives."
+      "evidence": "The level's objectives.",
+      "source": "wiki maintainers",
+      "date": "2026-10-25",
+      "game_version": "30 (254)"
     },
     {
-      "text": "Put the Foragers' Hut next to bushes so the foragers keep everyone fed."
+      "text": "Put the Foragers' Hut next to bushes so the foragers keep everyone fed.",
+      "source": "wiki maintainers",
+      "date": "2026-10-25",
+      "game_version": "30 (254)"
     },
     {
       "text": "Recycle the Canoe. It's the optional objective and easy to forget once the main ones are done.",
-      "evidence": "The level's optional objective."
+      "evidence": "The level's optional objective.",
+      "source": "wiki maintainers",
+      "date": "2026-10-25",
+      "game_version": "30 (254)"
     }
-  ],
-  "game_version": "30 (254)",
-  "date": "2026-10-25",
-  "contributor": "wiki maintainers"
+  ]
 }

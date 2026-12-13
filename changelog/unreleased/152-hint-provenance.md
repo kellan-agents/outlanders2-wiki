@@ -1,0 +1,1 @@
+Level hints now show where each one came from: a link to the issue it was submitted in and the date it was added. A hint whose numbers disagree with the level's data is kept and marked disputed (152).
