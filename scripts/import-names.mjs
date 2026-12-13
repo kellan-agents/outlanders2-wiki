@@ -4,7 +4,7 @@
 //  - names: per object, its forms (name, then plural and counted plural where the game has them),
 //    each {en, de-DE, …}; the first form's English is the wiki's own page name.
 //  - objects: which object each wiki record is ("buildings/104202", "biomes/Desert", "levels/<id>", …).
-// Usage: node scripts/import-names.mjs PATH/TO/names-32-257.json "32 build 257"
+// Usage: node scripts/import-names.mjs PATH/TO/names-32-257.json "32 build 257" [ARCHIVE_NAMES_JSON]
 import fs from 'node:fs';
 import path from 'node:path';
 import {project} from './compile-content.mjs';
@@ -30,9 +30,12 @@ export const LANGUAGES=[
 export const NEED_KEYS={food:'Concern.Nutrition',hydration:'Concern.Hydration',heat:'Concern.Heat',community:'Concern.Community',fun:'Concern.Entertainment',wellness:'Concern.Wellness',cooling:'Concern.Refreshment'};
 
 if(import.meta.url===`file://${process.argv[1]}`){
- const [input,version]=process.argv.slice(2);
- if(!input||!version)throw new Error('Usage: node scripts/import-names.mjs NAMES_JSON "32 build 257"');
+ const [input,version,archiveInput]=process.argv.slice(2);
+ if(!input||!version)throw new Error('Usage: node scripts/import-names.mjs NAMES_JSON "32 build 257" [ARCHIVE_NAMES_JSON]');
  const src=JSON.parse(fs.readFileSync(input,'utf8')),E=src.entries,names={},objects={};
+ const output=path.join(project,'content/reference/names.json');
+ const archive=archiveInput?JSON.parse(fs.readFileSync(archiveInput,'utf8')).entries:null;
+ const previous=!archive&&fs.existsSync(output)?JSON.parse(fs.readFileSync(output,'utf8')).names:{};
  const read=dir=>fs.readdirSync(path.join(project,'content',dir)).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(path.join(project,'content',dir,f),'utf8')));
  const form=(m,en)=>{if(!m)return null;const out={en:en??m['en-US']};for(const {code}of LANGUAGES){const v=m[code];if(v&&!(code==='fr-CA'&&v===m['fr-FR']))out[code]=v}return out.en?out:null};
  const add=(key,wikiName,objs)=>{const e=E[key];if(!e)return false;if(!names[key]){const forms=[form(e.name,wikiName),form(e.plural),form(e.counted_plural)].filter(Boolean);const seen=new Set;names[key]={forms:forms.filter(f=>!seen.has(f.en)&&seen.add(f.en))}}for(const o of objs)objects[o]=key;return true};
@@ -47,9 +50,17 @@ if(import.meta.url===`file://${process.argv[1]}`){
  for(const s of read('scenarios')){const k=(s.source_entries||[]).find(x=>/^Level\..+\.Name$/.test(x.key))?.key?.slice(0,-5);if(k&&add(k,s.name,[`levels/${s.id}`]))levelByName.set(E[k].name['en-US'],k)}
  const T=src.templates?.redux||{};
  for(const c of read('challenges')){const m=c.name.match(/^"(.+)" Redux$/),k=m&&levelByName.get(m[1]);if(!k)continue;const key='Redux.'+k.slice(6),title={};for(const [code,t] of Object.entries(T)){const lv=E[k].name[code]||E[k].name['en-US'];title[code]=t.replace('[{LevelName}]',lv)}if(title['en-US']!==c.name)continue;if(!names[key])names[key]={forms:[form(title,c.name)]};objects[`levels/${c.id}`]=key}
+ // The downloaded archive has its own title tables. Its dated page IDs distinguish repeated level assets.
+ for(const c of read('challenges')){
+  if(!c.live_challenge)continue;
+  const key=`Archive.${c.id}`,row=archive?.[c.id],existing=previous[key]?.forms[0];
+  const title=row?form(row,c.name):existing&&{...existing,en:c.name};
+  if(title){names[key]={forms:[title]};objects[`levels/${c.id}`]=key}
+ }
  // Needs.
  for(const [id,key] of Object.entries(NEED_KEYS))add(key,undefined,[`need/${id}`]);
- const file={game_version:version,source:'The game’s localization tables, read from resources.assets by the research repo’s tools/export_names.py.',languages:LANGUAGES,names:Object.fromEntries(Object.entries(names).sort()),objects:Object.fromEntries(Object.entries(objects).sort())};
- fs.writeFileSync(path.join(project,'content/reference/names.json'),JSON.stringify(file,null,1)+'\n');
+ const used=new Set(Object.values(objects));
+ const file={game_version:version,source:'The game’s localization tables, read from resources.assets and the dated challenge cache by the research repo’s name exporters.',languages:LANGUAGES,names:Object.fromEntries(Object.entries(names).filter(([key])=>used.has(key)).sort()),objects:Object.fromEntries(Object.entries(objects).sort())};
+ fs.writeFileSync(output,JSON.stringify(file,null,1)+'\n');
  console.log(Object.keys(names).length,'objects named,',Object.keys(objects).length,'wiki records mapped');
 }
