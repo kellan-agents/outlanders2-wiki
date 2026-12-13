@@ -112,7 +112,7 @@ assert.ok(h.render('verification/food/barley-porridge/').includes('raises Commun
 console.log('PASS: description-stated need effects.');
 // Research handoff: decoded gear, social spots, terrain, yields, day length and modelled rates.
 const carrot=h.render('buildings/carrot/');assert.ok(carrot.includes('3 <a')||carrot.includes('yields 3'),'carrot yield per field');assert.ok(carrot.includes('per full field'));
-const coat=h.render('resources/coat/');assert.ok(coat.includes('Gear effect')&&coat.includes('raises base Heat'),'coat gear row');
+const coat=h.render('resources/coat/');assert.ok(coat.includes('Gear effect')&&coat.includes('raises Heat by'),'coat gear row');
 const boots=h.render('resources/boots/');assert.ok(boots.includes('walk speed')&&boots.includes('adults only'),'boots gear row');
 const porridge2=h.render('food/barley-porridge/');assert.ok(porridge2.includes('Community 1')||porridge2.includes('Community</small><b>1</b>'),'porridge community value');
 const cookhouse=h.render('buildings/porridge-cookhouse/');assert.ok(cookhouse.includes('Visiting gives')&&cookhouse.includes('Community 1'),'cookhouse social row');
