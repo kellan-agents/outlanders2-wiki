@@ -6,5 +6,7 @@ for(const n of ["Swamp Trappers' Hut",'Stroganoff Cookhouse','Winter Cabin','Win
 const strog=st(h.render('buildings/stroganoff-cookhouse/'));assert.match(strog,/Outlands Field Guide .* Needs 1 1 1 Provides 4 → Food 2/);
 const glass=st(h.render('buildings/glassworks/'));assert.match(glass,/Needs 3 Provides 2/);assert.ok(!/differs|discrepancy/i.test(glass),'no recipe-discrepancy note on the reader page');assert.match(st(h.render('verification/buildings/glassworks/')),/The card shows 3 Sticks → 1 Glass Pane/);
 assert.ok(h.render('buildings/bonfire/').includes('icon-workers.png'),'Workers icon on cards');
-assert.match(st(h.render('tournament/')),/Greek Current season · reported 2026-11-21/);
-console.log('PASS: 20 field-guide cards, Workers icon, Greek current season.');
+const tournament=st(h.render('tournament/'));
+assert.match(tournament,/The Greek season is the one currently running, with 12 days left on 21 November 2026/);
+assert.doesNotMatch(tournament,/Greek Current season/);
+console.log('PASS: 20 field-guide cards, Workers icon, Greek season observation.');

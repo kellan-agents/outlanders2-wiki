@@ -1,0 +1,15 @@
+{
+  "id": "tournament-holiday-season-live",
+  "target": {
+    "type": "tournament",
+    "id": "Holiday"
+  },
+  "claim": "The Holiday season is currently running.",
+  "status": "confirmed",
+  "evidence": {
+    "kind": "player-report",
+    "game_version": "Not reported",
+    "date": "2026-12-13",
+    "reference": "Maintainer report, 13 December 2026."
+  }
+}
