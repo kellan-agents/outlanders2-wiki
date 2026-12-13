@@ -2,6 +2,16 @@
 
 This is a community-maintained reference with reviewed changes. Pages are generated from data files; they are not edited directly in the browser.
 
+## Forms
+
+- [Report a correction](https://github.com/kellan/outlanders2-wiki/issues/new?template=content-correction.yml): something on a page is wrong or missing.
+- [Gameplay observation](https://github.com/kellan/outlanders2-wiki/issues/new?template=gameplay-observation.yml): something you measured or saw in play.
+- [Level hints](https://github.com/kellan/outlanders2-wiki/issues/new?template=level-strategy.yml): tips for a level.
+- [Suggest a link](https://github.com/kellan/outlanders2-wiki/issues/new?template=external-link.yml): a guide, video or community on another site.
+- [Answers to the information-needed list](https://github.com/kellan/outlanders2-wiki/issues/10): facts that answer a row in `docs/INFORMATION-NEEDED.md`.
+
+Each page on the wiki also links to the right form with the page filled in.
+
 ## Report a correction
 
 Open a [content correction](https://github.com/kellan/outlanders2-wiki/issues/new?template=content-correction.yml) form. It asks for the page, what it says now, what it should say and how you know, with optional evidence. To report something you measured or saw in play without proposing a specific text change, use the [gameplay observation](https://github.com/kellan/outlanders2-wiki/issues/new?template=gameplay-observation.yml) form; every research page links to it with the entry filled in. A screenshot of the field guide or a reproducible gameplay test is useful; give your game version and any conditions that could change the result in the evidence field. You do not need to change code to contribute.
