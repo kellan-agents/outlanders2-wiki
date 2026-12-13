@@ -173,10 +173,10 @@ console.log('PASS: research handoff integration.');
  assert.ok(h.render('buildings/').includes('dial turns to day'),'clock wording in work schedules');
  console.log('PASS: plants section, felling yields, fruit spawners and clock wording.');}
 // Plant biomes and data-driven planters.
-{const nopal=h.render('plants/nopal-tree/');assert.ok(/Planted by<\/dt><dd><a[^>]*>Oasis<\/a>/.test(nopal),'nopal planted by the Oasis');assert.ok(/Biomes<\/dt><dd><a[^>]*>Drylands<\/a>/.test(nopal),'nopal biome row');assert.ok(nopal.includes('Grows wild</dt><dd>')&&nopal.includes('0.003 per tile'),'nopal wild spawn');assert.ok(nopal.includes('id="biomes"')&&nopal.includes('<th scope="col">Planted by</th>'),'biome table on the plant page');
+{const nopal=h.render('plants/nopal-tree/');assert.ok(/Planted by<\/dt><dd><a[^>]*>Oasis<\/a>/.test(nopal),'nopal planted by the Oasis');assert.ok(/Biomes<\/dt><dd><a[^>]*>Drylands<\/a>/.test(nopal),'nopal biome row');assert.ok(nopal.includes('Grows wild</dt><dd>')&&nopal.includes('0.003 per grid unit'),'nopal wild spawn');assert.ok(nopal.includes('id="biomes"')&&nopal.includes('<th scope="col">Planted by</th>'),'biome table on the plant page');
  const palm=h.render('plants/palm-tree/');assert.ok(/Planted by<\/dt><dd><a[^>]*>Orchard<\/a><\/dd>/.test(palm),'palm planted by the Orchard (old prefab variant resolved)');
  const cabbage=h.render('plants/cabbage/');assert.ok(/Planted by<\/dt><dd>.*Greenhouse/.test(cabbage)&&cabbage.includes('Winterlands'),'greenhouse plants cabbage in Winterlands');
- const pine=h.render('plants/winter-pine-tree/');assert.ok(!pine.includes('HunterTrapFull'),'internal trap state hidden from yields');assert.ok(pine.includes('0.2 per tile'),'winter pine wild density');
+ const pine=h.render('plants/winter-pine-tree/');assert.ok(!pine.includes('HunterTrapFull'),'internal trap state hidden from yields');assert.ok(pine.includes('0.2 per grid unit'),'winter pine wild density');
  const dir=h.render('plants/');assert.ok(dir.includes('>Biomes</th>')&&/Nopal Tree[\s\S]*?<a[^>]*>Oasis<\/a>[\s\S]*?Drylands/.test(dir),'biomes column on the overview');
  console.log('PASS: plant biomes, wild spawns and data-driven planters.');}
 // How eating works (Needs page).
