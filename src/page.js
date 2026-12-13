@@ -18,7 +18,7 @@ function wd(n){return new Date(n*864e5).getUTCDay()}
 function short(n){var d=new Date(n*864e5);return d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear()}
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 var t=dn(new Date(Date.now()-18*36e5).toISOString().slice(0,10));
-document.querySelectorAll('[data-next-run]').forEach(function(el){var b=dn(el.getAttribute('data-next-run')),len=+el.getAttribute('data-run-days')||1,r=b+364*Math.max(0,Math.ceil((t-b-(len-1))/364));el.textContent=r<=t?'Running now, until 18:00 UTC '+short(r+len):short(r)+' (in '+(r-t)+' day'+(r-t===1?'':'s')+')';var td=el.closest('td');if(td)td.setAttribute('data-sort',iso(r))});
+document.querySelectorAll('[data-next-run]').forEach(function(el){var b=dn(el.getAttribute('data-next-run')),len=+el.getAttribute('data-run-days')||1,r=b+364*Math.max(0,Math.ceil((t-b-(len-1))/364));var txt=r<=t?'Running now, until 18:00 UTC '+short(r+len):short(r)+' (in '+(r-t)+' day'+(r-t===1?'':'s')+')';if(el.hasAttribute('data-inline'))txt=r<=t?'r'+txt.slice(1):'next run '+txt;el.textContent=txt;var td=el.closest('td');if(td)td.setAttribute('data-sort',iso(r))});
 var sc=document.getElementById('challenge-schedule');if(!sc)return;var list;try{list=JSON.parse(sc.textContent)}catch(e){return}
 var js=document.querySelector('script[src$="page.js"]'),base=js?new URL('.',js.src):new URL('/',location.href);
 function on(n){var w=wd(n);if(w===6)n-=1;else if(w===0)n-=2;var diff=n-dn(START);if(diff<0)return null;var b=iso(dn(START)+diff%364);for(var i=0;i<list.length;i++)if(list[i].d===b)return list[i];return null}
