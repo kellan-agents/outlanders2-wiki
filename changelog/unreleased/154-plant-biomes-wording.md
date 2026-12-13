@@ -1,0 +1,1 @@
+Plant pages: the Biomes table no longer opens with a paragraph about how it was built, plants that no level lists yet no longer show an empty "Where it can be planted" section, and wild density reads "per grid unit" in both places (154).
