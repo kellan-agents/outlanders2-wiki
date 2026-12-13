@@ -1,0 +1,1 @@
+Challenge pages read more plainly: the "Ran live · in the archive" label is gone, the levels table says Released, the intro no longer repeats the first-run date, and a challenge that is on now says "running now" (149).
