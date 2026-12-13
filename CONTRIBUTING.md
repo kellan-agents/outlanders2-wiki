@@ -4,7 +4,7 @@ This is a community-maintained reference with reviewed changes. Pages are genera
 
 ## Report a correction
 
-Open a [content correction](https://github.com/kellan/outlanders2-wiki/issues/new?template=content-correction.yml) form. It asks for the page, what it currently says, your proposed correction, how you know, the game version, and evidence. To report something you measured or saw in play without proposing a specific text change, use the [gameplay observation](https://github.com/kellan/outlanders2-wiki/issues/new?template=gameplay-observation.yml) form; every research page links to it with the entry filled in. A screenshot of the field guide or a reproducible gameplay test is useful. Describe starting conditions and what you actually observed. You do not need to change code to contribute.
+Open a [content correction](https://github.com/kellan/outlanders2-wiki/issues/new?template=content-correction.yml) form. It asks for the page, what it says now, what it should say and how you know, with optional evidence. To report something you measured or saw in play without proposing a specific text change, use the [gameplay observation](https://github.com/kellan/outlanders2-wiki/issues/new?template=gameplay-observation.yml) form; every research page links to it with the entry filled in. A screenshot of the field guide or a reproducible gameplay test is useful; give your game version and any conditions that could change the result in the evidence field. You do not need to change code to contribute.
 
 The [GitHub repository](https://github.com/kellan/outlanders2-wiki) is public. Everyone is welcome to report corrections and contribute through issues and pull requests.
 
@@ -58,9 +58,9 @@ Version labels ("Added in Update N", History rows) use the game files' internal 
 
 Write every size and distance a player would measure in **game squares**, the cells of the placement grid as the game draws them: a crop field is 1 × 1, a fruit tree 2 × 2, a Basic House 2 × 2. The stored building grid (`GridDimensionsBehaviour`) uses two units per square, so stored dimensions are halved for display; on the site this goes through `footprint()` in `src/app.js`, and a test fails if a page prints stored dimensions anywhere but the raw research notes. When a stored distance or count has not been shown to use the same grid (tree seeding range, wild-spawn density, sandbox map sizes and construction tiles), show the stored number labelled "grid units" or "stored", never as squares, and add a row to INFORMATION-NEEDED until play confirms the unit.
 
-## Share a level strategy
+## Share level hints
 
-Level pages have a Strategy section for community advice: a summary, a suggested build order and things to watch out for. Use the [level strategy form](https://github.com/kellan/outlanders2-wiki/issues/new?template=level-strategy.yml) (every level page links to it with the level filled in). A maintainer converts the submission into `content/strategies/<level id>.json`, which has `summary`, `build_order` (building IDs with a note each), `pitfalls`, `status` (`draft` until someone has finished the level that way, then `reviewed`), `game_version`, `date`, `contributor` and `source`. Strategies are rendered apart from decoded data and labelled as community advice. Keep them specific to the level, and do not restate objectives the page already shows.
+Level pages have a Hints section: short, specific tips for that level, each with optional evidence. Use the [level hints form](https://github.com/kellan/outlanders2-wiki/issues/new?template=level-strategy.yml) (every level page links to it with the level filled in). A maintainer adds accepted hints to `content/strategies/<level id>.json`: `hints` (each with `text` and optional `evidence`), `contributor`, `date` and optional `game_version`. Hints are shown apart from decoded data. Keep each one to a sentence or two, and don't restate objectives the page already shows.
 
 ## Suggest a link
 

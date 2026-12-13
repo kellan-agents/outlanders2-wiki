@@ -30,15 +30,10 @@ body:
     validations:
       required: true
   - type: input
-    id: covers
-    attributes:
-      label: What it covers
-      description: Levels, biomes or mechanics it is about, comma separated.
-  - type: input
     id: levels
     attributes:
-      label: Levels
-      description: If it is about particular levels, their names as the game shows them, comma separated. The level pages will link to it.
+      label: What it covers
+      description: Optional. Levels, biomes or mechanics, comma separated. Give level names as the game shows them and those level pages will link to it.
   - type: textarea
     id: why
     attributes:

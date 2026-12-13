@@ -30,9 +30,9 @@ Observations have their own records and render in research pages. Spoiler placem
 
 `content/history.json` holds dated changes per entity: `type` (buildings, resources, levels, heroes, biomes), `id`, `game_version`, `date`, `change` and `evidence` (`kind`, `reference`, optional `url`). Entries render as a History section on the entity page and on the Changelog page, grouped by update. Backdate an entry only when an official source or a decoded marker ties the content to that update. After a re-extraction on a new build, `node scripts/compare-content.mjs <old content> <new content> --version N --date YYYY-MM-DD` prints candidate entries for review.
 
-## Strategies
+## Hints
 
-`content/strategies/<level id>.json` holds one community strategy per level: `summary`, `build_order` (list of `gameobject_id` plus `note`), optional `pitfalls`, `status` (`draft` or `reviewed`), `game_version`, `date`, `contributor` and optional `source`. The compile step checks the level and every building exist. Strategies come in through the level-strategy issue form.
+`content/strategies/<level id>.json` holds the community hints for one level: `hints` (a list of `text` plus optional `evidence`), `contributor`, `date` and optional `game_version`. The compile step checks the level exists and every hint has text. Hints come in through the level hints issue form (`level-strategy.yml`).
 
 ## Stored recipes (`made_from`)
 
