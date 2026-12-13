@@ -1,0 +1,21 @@
+{
+  "id": "cypress-oona-planting",
+  "target": {
+    "type": "buildings",
+    "id": "67921"
+  },
+  "claim": "Cypress Trees can be planted in Clause, Copies and Chaos, the three levels of Oona's Potion.",
+  "status": "confirmed",
+  "planting_level_ids": [
+    "Campaign3_Level2A",
+    "Campaign3_Level2B",
+    "Campaign3_Level2C"
+  ],
+  "evidence": {
+    "kind": "player-report",
+    "game_version": "Oona's Potion release",
+    "date": "2026-12-13",
+    "reference": "Maintainer report in chat, 13 December 2026."
+  },
+  "notes": "The level pages list the Foresters' Hub and starting Cypress Trees. Tournament planting availability remains unverified."
+}

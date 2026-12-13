@@ -6,5 +6,7 @@ for(const d of fs.readdirSync(dist)){const f=path.join(dist,d,'index.html');if(!
  assert.ok(!/Sandbox biomes that let you plant it|No matching scenario planting list|sandbox build list/.test(s),d);
  assert.ok(!/\d per tile\)/.test(s),d+': wild density per tile')}
 assert.ok(plants>=30,'plant pages checked: '+plants);
-const c=fs.readFileSync(path.join(dist,'cypress-tree/index.html'),'utf8');assert.ok(c.includes('Wetlands')&&c.includes('0.12 per grid unit')&&!c.includes('Where it can be planted'),'Cypress Tree');
+const c=fs.readFileSync(path.join(dist,'cypress-tree/index.html'),'utf8');assert.ok(c.includes('Wetlands')&&c.includes('0.12 per grid unit'),'Cypress Tree');
+const willow=fs.readFileSync(path.join(dist,'willow-tree/index.html'),'utf8');
+assert.ok(!willow.includes('Where it can be planted'),'plant with no planting scenarios');
 console.log('PASS: plant Biomes sections without method notes or empty planting lists.');
