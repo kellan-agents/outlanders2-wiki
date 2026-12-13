@@ -34,10 +34,32 @@ export function assembleContent(base=project){
  for(const b of result.rules.buildings)for(const id of b.formula_ids)assert.ok(fIds.has(id),'Unknown formula '+id);
  {const derived=madeFrom(result.rules.buildings,result.rules.formulas,result.rules.resources);for(const r of result.rules.resources){const want=derived.get(r.id)||null;assert.equal(JSON.stringify(r.made_from||null),JSON.stringify(want),'Stored made_from for resource '+r.id+' ('+r.name+') differs from the building recipes; run npm run content:derive')}}
  for(const l of result.world.levels)for(const item of l.scenario?.buildable_entries||[])assert.ok(item.gameobject_id,'Unresolved buildable entry in '+l.id);
+ // A released story may have a level mapping in its release record before the world export is updated.
+ for(const release of result.availability.entries){
+  if(release.availability_status!=='official_release_notes_evidence'||!release.associated_level_ids?.length)continue;
+  const story=result.world.stories.find(s=>s.id===release.associated_story);
+  if(!story||story.level_ids?.length)continue;
+  const ids=release.associated_level_ids;
+  const campaign=result.world.campaigns.find(c=>ids.every(id=>c.level_ids.includes(id)));
+  if(!campaign)continue;
+  Object.assign(story,{
+   campaign_id:campaign.id,
+   menu_order:campaign.level_ids.indexOf(ids[0])+1,
+   level_ids:ids,
+   leader_name:release.name,
+   level_mapping_status:'official_release_notes_evidence'
+  });
+ }
  const seasonIds=new Set((result.world.challenges?.source_entries||[]).filter(x=>/^FastMode\.[A-Za-z]+\.Name\.WithArticle$/.test(x.key)).map(x=>x.key.split('.')[1]));
  result.world.contributions=fs.readdirSync(path.join(base,'content/observations')).filter(f=>f.endsWith('.json')).sort().map(file=>{
   const o=read('content/observations/'+file);assert.equal(file,o.id+'.json');assert.ok(['open','confirmed','disputed'].includes(o.status),'Invalid status '+file);assert.ok(['player-report','field-guide','gameplay-test','decoded-data','official-source'].includes(o.evidence?.kind),'Invalid evidence kind '+file);
   for(const value of [o.claim,o.evidence?.game_version,o.evidence?.date,o.evidence?.reference])assert.ok(typeof value==='string'&&value.trim(),'Missing evidence in '+file);
+  if(o.planting_level_ids!==undefined){
+   const ids=o.planting_level_ids;
+   assert.ok(o.target.type==='buildings'&&result.rules.buildings.some(b=>b.is_plant&&String(b.gameobject_id)===String(o.target.id)),'Expected a plant target in '+file);
+   assert.ok(Array.isArray(ids)&&ids.length&&new Set(ids).size===ids.length,'Expected unique planting level IDs in '+file);
+   for(const id of ids)assert.ok(result.world.levels.some(l=>l.id===id&&l.scenario),'Unknown planting scenario '+id+' in '+file);
+  }
   if(o.target.type==='tournament'){assert.ok(seasonIds.has(o.target.id),'Unknown observation target '+file);return o}
   if(o.target.type==='mechanics'){assert.ok(['needs','happiness','villagers','climate','time','gear','houses','gathering','recycling','walking','food-production','births','coypus'].includes(o.target.id),'Unknown mechanics page in '+file);return o}
   const group=o.target.type==='buildings'?result.rules.buildings:o.target.type==='resources'?result.rules.resources:result.world[o.target.type==='heroes'?'leaders':o.target.type];assert.ok(Array.isArray(group)&&group.some(x=>String(x.gameobject_id??x.id)===String(o.target.id)),'Unknown observation target '+file);return o;
