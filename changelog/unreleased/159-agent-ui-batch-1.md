@@ -1,0 +1,1 @@
+Plainer numbers on reader pages: recipe ratios show at most one decimal ("1 Stick for every 15 Stew"), level tables show a dash where nothing is known instead of "Not recorded" or "Not decoded", and gear says "raises base Fun by 79 (unconfirmed)" (159).
