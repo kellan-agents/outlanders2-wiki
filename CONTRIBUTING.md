@@ -70,7 +70,15 @@ Write every size and distance a player would measure in **game squares**, the ce
 
 ## Share level hints
 
-Level pages have a Hints section: short, specific tips for that level, each with optional evidence. Use the [level hints form](https://github.com/kellan/outlanders2-wiki/issues/new?template=level-strategy.yml) (every level page links to it with the level filled in). A maintainer adds accepted hints to `content/strategies/<level id>.json`: `hints` (each with `text` and optional `evidence`), `contributor`, `date` and optional `game_version`. Hints are shown apart from decoded data. Keep each one to a sentence or two, and don't restate objectives the page already shows.
+Level pages have a Hints section: short, specific tips for that level, each with optional evidence. Use the [level hints form](https://github.com/kellan/outlanders2-wiki/issues/new?template=level-strategy.yml) (every level page links to it with the level filled in). Keep each hint to a sentence or two, and don't restate objectives the page already shows.
+
+A maintainer then:
+
+1. Checks every number in the hint (amounts, days, counts) against the level page: its objectives, starting stock and the What you'll build totals. A hint that disagrees with the data is still recorded, with a `disputed` note saying what the data shows; it isn't dropped or quietly corrected.
+2. Adds the hint to `content/strategies/<level id>.json`. Each hint has `text`, optional `evidence`, the `issue` number it came from (or a `source` for hints the maintainers wrote), the `date` it was added, optional `game_version` and optional `disputed`.
+3. Opens a pull request that closes the issue.
+
+The page shows each hint with "From issue N" linking back to the submission, so who wrote it stays on the issue rather than being copied onto the page.
 
 ## Suggest a link
 

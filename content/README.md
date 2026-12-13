@@ -32,7 +32,7 @@ Observations have their own records and render in research pages. Spoiler placem
 
 ## Hints
 
-`content/strategies/<level id>.json` holds the community hints for one level: `hints` (a list of `text` plus optional `evidence`), `contributor`, `date` and optional `game_version`. The compile step checks the level exists and every hint has text. Hints come in through the level hints issue form (`level-strategy.yml`).
+`content/strategies/<level id>.json` holds the community hints for one level: `id` and `hints`. Each hint has `text`, optional `evidence`, `issue` (the hints-form issue it came from) or `source` (for maintainer-written hints), `date` (YYYY-MM-DD, when it was added), optional `game_version` and optional `disputed` (what the level data shows when it disagrees with the hint). The compile step checks the level exists and every hint has text, a date, and an issue or source. Hints come in through the level hints issue form (`level-strategy.yml`); see CONTRIBUTING for the checking step.
 
 ## Stored recipes (`made_from`)
 
