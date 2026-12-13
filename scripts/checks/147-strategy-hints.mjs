@@ -11,4 +11,7 @@ assert.equal((sec.match(/<li>/g)||[]).length,3,'three hints');assert.equal((sec.
 assert.ok(!/Suggested build order|Watch out for|Community · /.test(sec),'old layout gone');
 assert.ok(sec.includes('title=Hints%3A%20The%20End%20of%20the%20World'),'form title');
 assert.ok(h.render('levels/middle-ground/').includes('Share a hint for this level'),'empty state');
+// Hints sit at the very end of the page, below the edit links, like comments.
+const tail=page.slice(page.indexOf('Suggest an edit'));assert.ok(page.indexOf('Suggest an edit')>0&&tail.includes('<h2>Hints</h2>'),'hints below the edit links');
+assert.ok(page.indexOf('<h2>Hints</h2>')>page.indexOf('Sources & research notes for this page'),'hints below the sources link');
 console.log('PASS: level hints with optional evidence.');

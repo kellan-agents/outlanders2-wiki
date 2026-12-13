@@ -1,1 +1,1 @@
-Level pages: the Strategy section is now Hints, a list of short tips for the level, each with optional evidence. The form for sharing them asks only for the level, the hints and, if you have it, how you know (147).
+Level pages: the Strategy section is now Hints, a list of short tips for the level, each with optional evidence, and it moves to the bottom of the page. The form for sharing them asks only for the level, the hints and, if you have it, how you know (147).
