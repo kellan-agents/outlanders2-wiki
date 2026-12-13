@@ -68,13 +68,13 @@ assert.ok(h.render('buildings/quarry/').includes('starts a tenth of a day later 
 assert.ok(h.render('buildings/').includes('Work schedules'),'schedule table on catalog');
 assert.ok(h.render('verification/buildings/clay-pit/').includes('Status: confirmed'),'decoded schedule observation');
 console.log('PASS: work schedules relative to the standard shift.');
-// Level strategies render apart from decoded data, with a contribution path on every level.
+// Level hints render apart from decoded data, with a contribution path on every level.
 const endOfWorld=h.render('levels/the-end-of-the-world/');
-assert.ok(endOfWorld.includes('Community · draft'),'strategy status');assert.ok(endOfWorld.includes('Suggested build order'));assert.ok(endOfWorld.includes('/buildings/foragers-hut/'),'build order links');
+assert.ok(endOfWorld.includes('<h2>Hints</h2>'),'hints heading');assert.ok(endOfWorld.includes('Evidence: The level'),'hint evidence');
 assert.ok(endOfWorld.includes('template=level-strategy.yml'),'strategy form link');
-const noStrategy=h.render('levels/middle-ground/');assert.ok(noStrategy.includes('Share a strategy for this level'));assert.ok(noStrategy.includes('level=Middle%20Ground'),'level prefilled');
+const noStrategy=h.render('levels/middle-ground/');assert.ok(noStrategy.includes('Share a hint for this level'));assert.ok(noStrategy.includes('level=Middle%20Ground'),'level prefilled');
 assert.ok(h.render('levels/clause/').includes('level=Clause'),'released level prefilled (PR 119)');
-console.log('PASS: level strategy section and contribution form.');
+console.log('PASS: level hints section and contribution form.');
 // History entries render on entity pages and the changelog, backdated only with evidence.
 const jelena=h.render('heroes/jelena/');assert.ok(jelena.includes('<h2>History</h2>'),'history section');assert.ok(jelena.includes('Update 8'));
 const log=h.render('changelog/');assert.ok(log.includes('<h2>Wiki changes</h2>')&&log.includes('<h3>2026-10-26</h3>')&&log.includes('href="https://outlanders2wiki.com/houses/"')&&/pull\/40">#40<\/a>/.test(log),'wiki changelog rendered from CHANGELOG.md');assert.ok(log.includes('<h2>Game updates</h2>'),'game updates section');{const ch=await import('./changelog.mjs');assert.equal(log.includes('<h3>Unreleased</h3>'),ch.fragments().length>0,'Unreleased heading appears exactly when fragments exist');assert.ok(log.includes('one file per change under'),'changelog header explains fragments')}assert.ok(log.includes('Update 21'));assert.ok(log.includes('/heroes/fjordi/'));assert.ok(!/Egyptian|Arctic/.test(log),'changelog leaked spoiler');

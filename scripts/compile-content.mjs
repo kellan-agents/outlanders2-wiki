@@ -44,9 +44,9 @@ export function assembleContent(base=project){
  });
  result.world.strategies=fs.existsSync(path.join(base,'content/strategies'))?fs.readdirSync(path.join(base,'content/strategies')).filter(f=>f.endsWith('.json')).sort().map(file=>{
   const s=read('content/strategies/'+file);assert.equal(file,s.id+'.json','Strategy filename must match its level id: '+file);assert.ok(result.world.levels.some(l=>l.id===s.id),'Unknown strategy level '+file);
-  assert.ok(['draft','reviewed'].includes(s.status),'Invalid strategy status '+file);for(const v of [s.summary,s.game_version,s.date,s.contributor])assert.ok(typeof v==='string'&&v.trim(),'Missing strategy field in '+file);
-  assert.ok(Array.isArray(s.build_order),'build_order must be a list in '+file);for(const step of s.build_order){assert.ok(bIds.has(step.gameobject_id),file+': unknown building '+step.gameobject_id+' in build_order');assert.ok(typeof step.note==='string','Build-order note must be a string in '+file)}
-  assert.ok(!s.pitfalls||Array.isArray(s.pitfalls)&&s.pitfalls.every(x=>typeof x==='string'&&x.trim()),'pitfalls must be a list of strings in '+file);return s;
+  for(const v of [s.date,s.contributor])assert.ok(typeof v==='string'&&v.trim(),'Missing hints field in '+file);assert.ok(s.game_version===undefined||typeof s.game_version==='string'&&s.game_version.trim(),'game_version must be text in '+file);
+  assert.ok(Array.isArray(s.hints)&&s.hints.length,'hints must be a non-empty list in '+file);for(const h of s.hints){assert.ok(typeof h.text==='string'&&h.text.trim(),'Each hint needs text in '+file);assert.ok(h.evidence===undefined||typeof h.evidence==='string'&&h.evidence.trim(),'Hint evidence must be text in '+file);assert.deepEqual(Object.keys(h).filter(k=>!['text','evidence'].includes(k)),[],'Unknown hint field in '+file)}
+  return s;
  }):[];
  result.world.links=fs.existsSync(path.join(base,'content/links.json'))?(()=>{const L=read('content/links.json');assert.ok(Array.isArray(L.entries),'links.json needs an entries list');const ids=new Set(),types=['guide','walkthrough','video','community','official','tool'];
   for(const e of L.entries){assert.ok(typeof e.id==='string'&&/^[a-z0-9-]+$/.test(e.id)&&!ids.has(e.id),'Link id must be unique kebab-case: '+JSON.stringify(e.id));ids.add(e.id);assert.ok(/^https:\/\//.test(e.url),'Link url must be https: '+e.id);assert.ok(types.includes(e.type),'Invalid link type in '+e.id);
