@@ -10,25 +10,11 @@ body:
       description: The building, resource, level, leader, biome or Tournament season.
     validations:
       required: true
-  - type: dropdown
-    id: target_type
-    attributes:
-      label: Kind
-      options:
-        - Building
-        - Plant or crop
-        - Resource or food
-        - Level
-        - Leader
-        - Biome
-        - Tournament Mode
-    validations:
-      required: true
   - type: textarea
     id: claim
     attributes:
-      label: What you observed
-      description: One claim per report, with numbers and units as the game shows them.
+      label: What you saw
+      description: One thing per report, with numbers and units as the game shows them.
     validations:
       required: true
   - type: dropdown
@@ -36,48 +22,17 @@ body:
     attributes:
       label: How you know
       options:
-        - Timed gameplay test
-        - Field guide or in-game screen
-        - Something I saw in play, not timed
+        - I measured it (timed test)
+        - Field guide or other in-game screen
+        - I saw it in play, not timed
         - Official source
-    validations:
-      required: true
-  - type: textarea
-    id: conditions
-    attributes:
-      label: Conditions
-      description: Level, biome, leader, staffing, elapsed game time, anything that could change the result.
-    validations:
-      required: true
-  - type: input
-    id: game_version
-    attributes:
-      label: Game version
-      value: "30 (254)"
-    validations:
-      required: true
-  - type: input
-    id: date
-    attributes:
-      label: Date observed
-      placeholder: "2026-10-25"
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: Screenshots or references
-      description: Optional. Crop out account details.
-  - type: dropdown
-    id: confidence
-    attributes:
-      label: Confidence
-      options:
-        - Confirmed (I measured it)
-        - Likely (I saw it, did not measure)
-        - Uncertain
-    validations:
-      required: true
+      label: Evidence
+      description: Optional. Conditions that could change the result (level, leader, staffing, time elapsed), your game version and screenshots. Crop out account details.
   - type: checkboxes
     id: terms
     attributes:
